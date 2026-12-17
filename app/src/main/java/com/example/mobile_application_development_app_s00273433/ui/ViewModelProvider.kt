@@ -1,0 +1,29 @@
+package com.example.mobile_application_development_app_s00273433.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.mobile_application_development_app_s00273433.SantaApplication
+import com.example.mobile_application_development_app_s00273433.data.settings.SettingsClass
+import com.example.mobile_application_development_app_s00273433.data.settings.ThemeMode
+import com.example.mobile_application_development_app_s00273433.game.GameEngine.GameEvent
+import com.example.mobile_application_development_app_s00273433.ui.camera.CameraViewModel
+import com.example.mobile_application_development_app_s00273433.ui.game.GameViewModel
+import com.example.mobile_application_development_app_s00273433.ui.gameover.GameOverViewModel
+import com.example.mobile_application_development_app_s00273433.ui.options.OptionsViewModel
+import com.example.mobile_application_development_app_s00273433.ui.scores.HighScoresViewModel
+import com.example.mobile_application_development_app_s00273433.ui.scores.ScoreDetailViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+class ViewModelProvider {
+    
+
+
+}
