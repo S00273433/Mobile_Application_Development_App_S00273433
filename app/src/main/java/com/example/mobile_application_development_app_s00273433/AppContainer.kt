@@ -19,7 +19,6 @@ import java.io.File
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
-    /** For app-wide work that should outlive any one screen. */
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val settingsRepository = SettingsRepository(appContext)
     val photoStorage = PhotoStorage(File(appContext.filesDir, "photos"))
@@ -32,8 +31,7 @@ class AppContainer(context: Context) {
     val tiltAvailable = hasSensor(appContext, Sensor.TYPE_ACCELEROMETER)
     val lightSensorAvailable = hasSensor(appContext, Sensor.TYPE_LIGHT)
 
-    init {
-        // The sound manager follows the saved volumes, whichever screen changes them.
+    init { //gathers settings for volume on launch
         applicationScope.launch {
             settingsRepository.settings.collect {
                 sound.musicVolume = it.musicVolume

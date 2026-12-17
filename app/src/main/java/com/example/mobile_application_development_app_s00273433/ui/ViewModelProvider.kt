@@ -22,8 +22,40 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-class ViewModelProvider {
-    
+object ViewModelProvider {
+        val Factory = viewModelFactory {
+            initializer { MainViewModel(SantaApplication().container.settingsRepository) }
+            initializer {
+                val c = SantaApplication().container
+                OptionsViewModel(
+                    c.settingsRepository, c.cleanupScheduler, c.cleanupLog, c.tiltAvailable,
+                    c.lightSensorAvailable,
+                    playSample = { c.sound.play(GameEvent.DELIVER) },
+                )
+            }
+            initializer {
+                val c = SantaApplication().container
+                GameViewModel(c.highScoreRepository, c.settingsRepository, c.sound::play, c.tiltAvailable,
+                    c.lightSensorAvailable)
+            }
+            initializer { GameOverViewModel(createSavedStateHandle(),
+                SantaApplication().container.highScoreRepository) }
+            initializer { HighScoresViewModel(createSavedStateHandle(),
+                SantaApplication().container.highScoreRepository) }
+            initializer { ScoreDetailViewModel(createSavedStateHandle(),
+                SantaApplication().container.highScoreRepository) }
+            initializer {
+                val c = SantaApplication().container
+                CameraViewModel(createSavedStateHandle(), c.highScoreRepository, c.photoStorage)
+            }
+        }
+    }
 
+    fun CreationExtras.santaApp(): SantaApplication = this[APPLICATION_KEY] as SantaApplication
+
+    class MainViewModel(settings: SettingsClass) : ViewModel() {
+        val themeMode: StateFlow<ThemeMode> = settings.settings
+            .map { it.themeMode }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, settings.settings.value.themeMode)
 
 }
