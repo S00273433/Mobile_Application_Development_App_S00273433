@@ -11,37 +11,62 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.mobile_application_development_app_s00273433.ui.theme.Mobile_Application_Development_App_S00273433Theme
+import com.example.mobile_application_development_app_s00273433.ui.theme.ChristmasTheme
+import android.graphics.Color
+import androidx.activity.SystemBarStyle
+import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+/*import com.example.mobile_application_development_app_s00273433.data.settings.ThemeMode
+import com.example.mobile_application_development_app_s00273433.navigation.SantaNavHost
+import com.example.mobile_application_development_app_s00273433.ui.AppViewModelProvider
+import com.example.mobile_application_development_app_s00273433.ui.MainViewModel*/
 
 class MainActivity : ComponentActivity() {
+
+    private  val mainViewModel: MainViewModel by viewModels { ApplyModelProvider.Factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Mobile_Application_Development_App_S00273433Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+            ChristmasTheme() {
+                val themeMode by mainViewModel.themeMode.collectAsStateWithLifecycle()
+                val darkTheme = when (themeMode) {
+                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                    ThemeMode.LIGHT -> false
+                    ThemeMode.DARK -> true
                 }
+                DisposableEffect(darkTheme) {
+                    enableEdgeToEdge(
+                        statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) {
+                            darkTheme },
+                        navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { darkTheme },
+                    )
+                    onDispose { }
+                }
+                SantaTheme(darkTheme = darkTheme) {
+                    Surface(Modifier.fillMaxSize()) {
+                        SantaNavHost()
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    private companion object {
+        val  light_Sc = Color.CYAN
+        val dark_Sc = Color.RED
+    }}
+   }
+
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    Mobile_Application_Development_App_S00273433Theme {
+    ChristmasTheme() {
         Greeting("Android")
     }
 }
