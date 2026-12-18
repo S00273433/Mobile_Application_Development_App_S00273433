@@ -5,12 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.mobile_application_development_app_s00273433.ui.theme.ChristmasTheme
 import android.graphics.Color
 import androidx.activity.SystemBarStyle
@@ -20,53 +15,54 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-/*import com.example.mobile_application_development_app_s00273433.data.settings.ThemeMode
-import com.example.mobile_application_development_app_s00273433.navigation.SantaNavHost
-import com.example.mobile_application_development_app_s00273433.ui.AppViewModelProvider
-import com.example.mobile_application_development_app_s00273433.ui.MainViewModel*/
+import com.example.mobile_application_development_app_s00273433.navigation.GameNavHost
+import com.example.mobile_application_development_app_s00273433.ui.MainViewModel
+import com.example.mobile_application_development_app_s00273433.data.settings.themeMode
+import com.example.mobile_application_development_app_s00273433.ui.ViewModelProvider
+
+
+
 
 class MainActivity : ComponentActivity() {
 
-    private  val mainViewModel: MainViewModel by viewModels { ApplyModelProvider.Factory }
+    private val mainViewModel: MainViewModel by viewModels { ViewModelProvider.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ChristmasTheme() {
-                val themeMode by mainViewModel.themeMode.collectAsStateWithLifecycle()
-                val darkTheme = when (themeMode) {
-                    ThemeMode.SYSTEM -> isSystemInDarkTheme()
-                    ThemeMode.LIGHT -> false
-                    ThemeMode.DARK -> true
-                }
+            val ThemeMode by mainViewModel.themeMode.collectAsStateWithLifecycle() //mistake here, local and class variable capitals are the wrong way around
+            val darkTheme = when (ThemeMode) {
+                themeMode.SYSTEM -> isSystemInDarkTheme()
+                themeMode.LIGHT -> false
+                themeMode.DARK -> true
+
+            }
                 DisposableEffect(darkTheme) {
                     enableEdgeToEdge(
                         statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) {
-                            darkTheme },
-                        navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { darkTheme },
+                            darkTheme
+                        },
+                        navigationBarStyle = SystemBarStyle.auto(
+                            LIGHT_SCRIM,
+                            DARK_SCRIM
+                        ) { darkTheme },
                     )
                     onDispose { }
                 }
-                SantaTheme(darkTheme = darkTheme) {
+                ChristmasTheme(darkTheme = darkTheme) {
                     Surface(Modifier.fillMaxSize()) {
-                        SantaNavHost()
+                        GameNavHost()
+                    }
+                }
             }
         }
+
+
+        private companion object {
+            val LIGHT_SCRIM = Color.CYAN
+            val DARK_SCRIM = Color.RED
+        }
     }
-}
-
-    private companion object {
-        val  light_Sc = Color.CYAN
-        val dark_Sc = Color.RED
-    }}
-   }
 
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ChristmasTheme() {
-        Greeting("Android")
-    }
-}

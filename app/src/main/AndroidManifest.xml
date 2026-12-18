@@ -9,7 +9,7 @@
     <uses-feature android:name="android.hardware.sensor.light" android:required="false"/>
     <!-- the camera and sensors dont need permissions or to exist on the device-->
     <application
-        android:name=".ChristmasGame"
+        android:name=".SleighRunApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

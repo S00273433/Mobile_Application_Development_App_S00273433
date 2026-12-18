@@ -6,7 +6,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 
 
-class SantaApplication : Application() {
+class SleighRunApplication : Application() {
     lateinit var container: AppContainer
         private set
 
@@ -19,6 +19,6 @@ class SantaApplication : Application() {
             override fun onStop(owner: LifecycleOwner) = container.sound.pauseMusic()
         })
 
-        container.cleanupScheduler.schedulePeriodic()
+        //container.cleanupScheduler.schedulePeriodic()
     }
 }

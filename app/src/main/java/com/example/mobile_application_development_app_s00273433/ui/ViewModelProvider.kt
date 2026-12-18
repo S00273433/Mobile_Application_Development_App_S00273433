@@ -7,9 +7,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.mobile_application_development_app_s00273433.SantaApplication
+import com.example.mobile_application_development_app_s00273433.SleighRunApplication
 import com.example.mobile_application_development_app_s00273433.data.settings.SettingsClass
-import com.example.mobile_application_development_app_s00273433.data.settings.ThemeMode
+import com.example.mobile_application_development_app_s00273433.data.settings.themeMode
 import com.example.mobile_application_development_app_s00273433.game.GameEngine.GameEvent
 import com.example.mobile_application_development_app_s00273433.ui.camera.CameraViewModel
 import com.example.mobile_application_development_app_s00273433.ui.game.GameViewModel
@@ -24,9 +24,9 @@ import kotlinx.coroutines.flow.stateIn
 
 object ViewModelProvider {
         val Factory = viewModelFactory {
-            initializer { MainViewModel(SantaApplication().container.settingsRepository) }
-            initializer {
-                val c = SantaApplication().container
+            initializer { MainViewModel(SleighRunApplication().container.settingsRepository) }
+            /*initializer {
+                val c = SleighRunApplication().container
                 OptionsViewModel(
                     c.settingsRepository, c.cleanupScheduler, c.cleanupLog, c.tiltAvailable,
                     c.lightSensorAvailable,
@@ -34,27 +34,27 @@ object ViewModelProvider {
                 )
             }
             initializer {
-                val c = SantaApplication().container
+                val c = SleighRunApplication().container
                 GameViewModel(c.highScoreRepository, c.settingsRepository, c.sound::play, c.tiltAvailable,
                     c.lightSensorAvailable)
             }
             initializer { GameOverViewModel(createSavedStateHandle(),
-                SantaApplication().container.highScoreRepository) }
+                SleighRunApplication().container.highScoreRepository) }
             initializer { HighScoresViewModel(createSavedStateHandle(),
-                SantaApplication().container.highScoreRepository) }
+                SleighRunApplication().container.highScoreRepository) }
             initializer { ScoreDetailViewModel(createSavedStateHandle(),
-                SantaApplication().container.highScoreRepository) }
+                SleighRunApplication().container.highScoreRepository) }
             initializer {
-                val c = SantaApplication().container
+                val c = SleighRunApplication().container
                 CameraViewModel(createSavedStateHandle(), c.highScoreRepository, c.photoStorage)
-            }
+            }*/
         }
     }
 
-    fun CreationExtras.santaApp(): SantaApplication = this[APPLICATION_KEY] as SantaApplication
+    fun CreationExtras.santaApp(): SleighRunApplication = this[APPLICATION_KEY] as SleighRunApplication
 
     class MainViewModel(settings: SettingsClass) : ViewModel() {
-        val themeMode: StateFlow<ThemeMode> = settings.settings
+        val themeMode: StateFlow<themeMode> = settings.settings
             .map { it.themeMode }
             .stateIn(viewModelScope, SharingStarted.Eagerly, settings.settings.value.themeMode)
 

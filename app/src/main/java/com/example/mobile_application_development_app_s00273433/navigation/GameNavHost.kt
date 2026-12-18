@@ -15,11 +15,18 @@ import com.example.mobile_application_development_app_s00273433.ui.menu.MainMenu
 import com.example.mobile_application_development_app_s00273433.ui.options.OptionsScreen
 import com.example.mobile_application_development_app_s00273433.ui.scores.HighScoresScreen
 import com.example.mobile_application_development_app_s00273433.ui.scores.ScoreDetailScreen
-
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.MainMenuRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.CameraRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.OptionsRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.GameplayRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.GameOverRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.HighScoresRoute
+import com.example.mobile_application_development_app_s00273433.navigation.Routes.ScoreDetailRoute
+//i'm sure theres a better way to import routes, but i dont know it
 @Composable
 fun GameNavHost(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = MainMenuRoute) {
-        composable<MainMenuRoute> { entry ->
+    NavHost(navController = navController, startDestination = Routes.MainMenuRoute) {
+        composable<Routes.MainMenuRoute> { entry ->
             MainMenuScreen(
                 onStart = { navController.navigateFrom(entry, GameplayRoute) },
                 onOptions = { navController.navigateFrom(entry, OptionsRoute) },
